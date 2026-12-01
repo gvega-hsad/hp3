@@ -48,6 +48,25 @@
   height: 58.91%;
 }
 
+/* "FPO" stamp over the QR code, matching the one burned into the season video */
+.sorting__qr {
+  container-type: inline-size;
+}
+
+.sorting__fpo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  font-size: 32cqw;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: rgba(220, 40, 40, 0.6);
+  pointer-events: none;
+}
+
 /* ---- Phone panel (Figma frame 732×732) ---- */
 .sorting__panel {
   position: relative;
@@ -76,6 +95,25 @@
   object-fit: cover;
   border: 0.701px solid var(--white);
   border-radius: 63.093px;
+}
+
+/* "FPO" stamp on the phone screen, centred on the part the panel shows
+   (the panel clips the phone at 660.76px in its own coordinates) */
+.sorting__screen-fpo {
+  position: absolute;
+  left: 20.05px;
+  top: 17.82px;
+  width: 432.162px;
+  height: 642.94px;
+  display: grid;
+  place-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  font-size: 140px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: rgba(220, 40, 40, 0.6);
+  pointer-events: none;
 }
 
 .sorting__frame {
@@ -132,7 +170,8 @@
   translate: 0 40px;
 }
 
-.sorting__qr-code {
+.sorting__qr-code,
+.sorting__fpo {
   opacity: 0;
 }
 
@@ -144,7 +183,8 @@
     translate 2.2s var(--slow) 0.9s;
 }
 
-.sorting:has(.sorting__panel.is-in) .sorting__qr-code {
+.sorting:has(.sorting__panel.is-in) .sorting__qr-code,
+.sorting:has(.sorting__panel.is-in) .sorting__fpo {
   opacity: 1;
   transition: opacity 1.6s ease-in-out 2.1s;
 }
@@ -159,7 +199,8 @@
       translate 2.2s var(--slow) 0.5s;
   }
 
-  .sorting:has(.sorting__text .reveal.is-in) .sorting__qr-code {
+  .sorting:has(.sorting__text .reveal.is-in) .sorting__qr-code,
+  .sorting:has(.sorting__text .reveal.is-in) .sorting__fpo {
     opacity: 1;
     transition: opacity 1.6s ease-in-out 1.7s;
   }
@@ -167,7 +208,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sorting__qr-frame,
-  .sorting__qr-code {
+  .sorting__qr-code,
+  .sorting__fpo {
     opacity: 1;
     translate: none;
     transition: none;
@@ -279,6 +321,11 @@
     border-radius: 0;
     background: none;
     overflow: visible;
+  }
+
+  .sorting__fpo {
+    top: 4%; /* centred on the code, which sits at 52% here */
+    font-size: 26cqw;
   }
 
   .sorting__qr-code {

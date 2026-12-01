@@ -43,6 +43,8 @@ export default function SortingHat() {
           <div className="sorting__qr">
             <img className="sorting__qr-frame" src={`${A}/qr-frame.png`} alt="" />
             <img className="sorting__qr-code" src={`${A}/qr-code.png`} alt="QR code to try on the Sorting Hat" />
+            {/* placeholder: the real QR code isn't final yet */}
+            <span className="sorting__fpo" aria-hidden="true">FPO</span>
           </div>
         </div>
 
@@ -59,6 +61,8 @@ export default function SortingHat() {
             >
               <img src={`${A}/phone-frame.png`} alt="" />
             </div>
+            {/* placeholder: the phone screen isn't final yet */}
+            <span className="sorting__screen-fpo" aria-hidden="true">FPO</span>
           </div>
           <img className="sorting__glow" src={`${A}/phone-shadow.svg`} alt="" aria-hidden="true" />
         </div>
